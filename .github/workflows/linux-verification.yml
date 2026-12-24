@@ -2,9 +2,10 @@ name: XRayInsight Linux verification
 
 on:
   workflow_dispatch:
-  # Pushing the review branch itself does not trigger the workflow.
   push:
-    branches: [codex/run-xray-linux-verification]
+    branches:
+      - 'codex/xray-linux-review'
+      - 'codex/run-xray-linux-verification'
 
 permissions:
   contents: read

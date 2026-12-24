@@ -1,10 +1,10 @@
 # Ubuntu verification review
 
-This is a local proposal based on the approved public release 8ef8667. No deployment, secrets, write token, private dataset, repository uploads or model artifacts are required. The job downloads the official model and uses only the CC0 radiograph. Scientific results and app code are unchanged.
+This is a verification branch based on the approved public release 8ef8667. No deployment, secrets, write token, private dataset, repository uploads or model artifacts are required. The job downloads the official model and uses only the CC0 radiograph. Scientific results and app code are unchanged.
 
 ## Execution boundary
 
-Review branch codex/xray-linux-review does not match the push trigger. After separate approval, pushing its reviewed commit to codex/run-xray-linux-verification would start the Ubuntu job. Never push that execution ref just to share a review. Manual dispatch requires the workflow to exist on the default branch. The job has read-only contents access, disables persisted checkout credentials and has a 35-minute timeout. No deployment follows a successful run.
+Pushes to codex/xray-linux-review and codex/run-xray-linux-verification request Ubuntu verification. Neither branch deploys or merges. Manual dispatch requires the workflow to exist on the default branch. The job has read-only contents access, disables persisted checkout credentials and has a 35-minute timeout. No deployment follows a successful run.
 
 ## Acceptance checks
 
