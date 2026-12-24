@@ -1,7 +1,6 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.8.0+cpu ; sys_platform == "linux" and platform_machine == "x86_64"
+torch @ https://download-r2.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=cb06175284673a581dd91fb1965662ae4ecaba6e5c357aa0ea7bb8b84b6b7eeb ; sys_platform == "linux" and platform_machine == "x86_64"
 torch==2.8.0 ; sys_platform != "linux" or platform_machine != "x86_64"
-torchvision==0.23.0+cpu ; sys_platform == "linux" and platform_machine == "x86_64"
+torchvision @ https://download-r2.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=d83d8075db43b8ca89680bdeb2f100c832e2a3aa61ee42c038b1a146e5e511b6 ; sys_platform == "linux" and platform_machine == "x86_64"
 torchvision==0.23.0 ; sys_platform != "linux" or platform_machine != "x86_64"
 torchxrayvision==1.5.7
 captum==0.9.0

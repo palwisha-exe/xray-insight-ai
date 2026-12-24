@@ -1,0 +1,78 @@
+name: XRayInsight Linux verification
+
+on:
+  workflow_dispatch:
+  # Pushing the review branch itself does not trigger the workflow.
+  push:
+    branches: [codex/run-xray-linux-verification]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      XRAY_LOCAL: "0"
+      PYTHONUNBUFFERED: "1"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Install the Linux application dependencies
+        run: |
+          test "$(uname -sm)" = "Linux x86_64"
+          python -VV
+          python -m venv "$RUNNER_TEMP/xri"
+          source "$RUNNER_TEMP/xri/bin/activate"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -m pip check
+          python -m pip freeze > "$RUNNER_TEMP/runtime.txt"
+          python -m pip install -c "$RUNNER_TEMP/runtime.txt" pytest==9.2.0 pypdf==7.4.2 playwright==1.55.0 psutil==7.1.0
+          python -m pip check
+          python -m pip list
+          python -m playwright install --with-deps chromium
+      - name: Verify checkpoint retrieval, CPU prediction and attribution
+        run: |
+          export MPLCONFIGDIR="$RUNNER_TEMP/probe-mpl"
+          for mode in cold 0 1 2; do
+            python -m ci.probe "$mode" | tee -a "$RUNNER_TEMP/probe.log"
+          done
+      - name: Run full automated suite
+        run: |
+          python -m pytest -q --junitxml="$RUNNER_TEMP/tests.xml"
+          python - <<'PY'
+          import os, xml.etree.ElementTree as ET
+          root = ET.parse(os.environ['RUNNER_TEMP'] + '/tests.xml')
+          assert len(root.findall('.//testcase')) >= 36 and not root.findall('.//skipped')
+          PY
+      - name: Cold server and two real Chromium sessions
+        run: |
+          export MPLCONFIGDIR="$RUNNER_TEMP/server-mpl"
+          python ci/runtime.py | tee "$RUNNER_TEMP/browser.log"
+      - name: Check audited files and report measurements
+        if: always()
+        run: |
+          git diff --exit-code HEAD -- results docs assets src tests experiments app.py README.md THIRD_PARTY_NOTICES.md
+          {
+            echo '### Linux CPU checks'
+            echo "Commit $GITHUB_SHA"
+            for name in probe browser; do
+              if test -f "$RUNNER_TEMP/$name.log"; then
+                echo '~~~'
+                cat "$RUNNER_TEMP/$name.log"
+                echo '~~~'
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+    defaults:
+      run:
+        shell: bash
