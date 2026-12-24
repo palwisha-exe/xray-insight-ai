@@ -29,6 +29,7 @@ jobs:
       - name: Install the Linux application dependencies
         run: |
           test "$(uname -sm)" = "Linux x86_64"
+          git ls-tree HEAD results | grep -F "bfb530abe21cdb18ea4758b906af730b9790ba93"
           python -VV
           python -m venv "$RUNNER_TEMP/xri"
           source "$RUNNER_TEMP/xri/bin/activate"
