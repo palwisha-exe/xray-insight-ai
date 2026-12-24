@@ -1,5 +1,7 @@
 # XRayInsight AI
 
+[Open the live interactive application](https://xray-insight-ai.streamlit.app/) · Public sample only. File uploads are disabled on Community Cloud.
+
 **How well do three attribution methods explain the same chest radiograph classifier?**
 
 Palwisha Mirani · Biomedical Engineering Graduate · Mehran University of Engineering and Technology, Pakistan

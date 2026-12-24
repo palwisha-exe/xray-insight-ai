@@ -37,14 +37,6 @@ def read(name):return pd.read_csv(TABLE/(name+'.csv'))
 def doc(name):st.markdown((ROOT/'docs'/(name+'.md')).read_text())
 def navigate(i):s.page=P[i]
 def jump(label,i):st.button(label,on_click=navigate,args=(i,),width='stretch')
-def memory_check(stage):
- try:
-  from pathlib import Path
-  rows=Path('/proc/self/status').read_text().splitlines()
-  print('XRI-RSS',stage,*(line for line in rows if line.startswith(('VmRSS:', 'VmHWM:'))),flush=True)
- except OSError:
-  pass
-memory_check('rerun')
 def release_buffers():
  # The renderer creates cyclic references. Free unused arenas on Linux
  # without clearing the shared model or other sessions' active results.
@@ -84,7 +76,6 @@ def run():
  try:
   with st.spinner('Checking the checkpoint and processing one image…'):
    s.scores,s.dt=predict(model(),s.frame.tensor())
-  memory_check('prediction')
   s.date=datetime.now(timezone.utc).isoformat(timespec='seconds')
   s.target=max(s.scores,key=s.scores.get);s.pop('bundle',None)
  except Exception:st.error('Model unavailable. Check network or local weight integrity and retry.');st.stop()
@@ -97,7 +88,6 @@ def generate(target,steps):
   meta=dict(id=s.ident,date=s.date,model=ID,sha256=SHA,geometry=s.frame.transform(),inference=s.dt,steps=steps,target=target,times={m:r[1] for m,r in results.items()},delta=results[METHODS[-1]][2])
   s.bundle=(maps,meta,render((x.numpy()[0,0]+1024)/2048,maps,target))
   release_buffers()
-  memory_check('explanation')
   s.target=target
  except Exception:st.error('Explanation failed. Check the verified checkpoint or reduce integration steps.');st.stop()
 with st.sidebar:
