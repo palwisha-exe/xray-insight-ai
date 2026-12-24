@@ -1,0 +1,3 @@
+Load the public sample, inspect the full image and 224-pixel square, then run analysis. Select a supported target and generate all three explanations. Studio offers zoom, opacity, signed IG and independent heatmap ranges. Comparative Analysis shows the active target beside aggregate cohort metrics. Reports and Export downloads the active run and a separate allowlisted study archive. Reset image clears the active result.
+
+Local mode accepts authorised frontal PNG, JPEG, supported TIFF and single-frame DICOM up to 20 MB, 9 megapixels and 4096 pixels per side. Reject lateral views manually. Choose a larger IG step count if the residual is large. Do not interpret a low score as absence of disease.

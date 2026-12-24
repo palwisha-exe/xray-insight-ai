@@ -1,0 +1,16 @@
+Figure 1. Study design. XAI sampling is separate, with one image per patient per cohort.
+Figure 2. DenseNet-121. Three transition layers separate the four blocks.
+Figure 3. CC0 demonstration only. Image by Mikael Häggström. Grey values displayed on the unit interval.
+Figure 4. Demo sample only. No diagnostic threshold.
+Figure 5. Effusion logit. Peak-normalised positive evidence and intensity-weighted overlay.
+Figure 6. Effusion logit. Peak-normalised positive evidence and intensity-weighted overlay.
+Figure 7. Effusion logit, 16 steps from zero. Blue is negative and red is positive.
+Figure 8. CC0 demo. Independent positive scales. Overlays fade with evidence strength.
+Figure 9. Deletion over 30 matched pairs. Perturbations can change the input distribution.
+Figure 10. Insertion over 30 matched pairs. Perturbations can change the input distribution.
+Figure 11. Mean across three changes per pair. Positive maps only.
+Figure 12. CPU seconds after warm-up, excluding loading.
+Figure 13. ROC by weak label. Edema has only two positives.
+Figure 14. PR by weak label. Edema has only two positives.
+Figure 15. Energy inside box unions for 15 pairs. Area is a uniform-energy comparator.
+Figure 17. Post hoc checks. Zero-reference IG and paired 95% bootstrap intervals against ten random orders per pair. Negative favours deletion, positive favours insertion.

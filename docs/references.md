@@ -1,0 +1,9 @@
+1. Huang G, Liu Z, van der Maaten L, Weinberger KQ (2017). [Densely Connected Convolutional Networks](https://ieeexplore.ieee.org/abstract/document/8099726). CVPR.
+2. Cohen JP et al. (2022). [TorchXRayVision: A library of chest X-ray datasets and models](https://proceedings.mlr.press/v172/cohen22a). MIDL. [Model documentation](https://mlmed.org/torchxrayvision/models.html) and [source](https://github.com/mlmed/torchxrayvision/blob/main/torchxrayvision/models.py).
+3. Selvaraju RR et al. (2017). [Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization](https://arxiv.org/abs/1610.02391). ICCV.
+4. Chattopadhay A et al. (2018). [Grad-CAM++: Generalized Gradient-Based Visual Explanations for Deep Convolutional Networks](https://ieeexplore.ieee.org/abstract/document/8354201/authors). WACV.
+5. Sundararajan M, Taly A, Yan Q (2017). [Axiomatic Attribution for Deep Networks](https://proceedings.mlr.press/v70/sundararajan17a). ICML.
+6. Adebayo J et al. (2018). [Sanity Checks for Saliency Maps](https://proceedings.neurips.cc/paper/2018/hash/294a8ed24b1ad22ec2e7efea049b8737-Abstract.html). NeurIPS.
+7. Petsiuk V, Das A, Saenko K (2018). [RISE: Randomized Input Sampling for Explanation of Black-box Models](https://cse.iitkgp.ac.in/~adas/papers/BMVC_2018_RISE.pdf). BMVC.
+8. Wang X et al. (2017). [ChestX-ray8: Hospital-Scale Chest X-Ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases](https://arxiv.org/abs/1705.02315). CVPR. Data provided by the [NIH Clinical Center](https://nihcc.app.box.com/v/ChestXray-NIHCC). [Derivative dataset card](https://huggingface.co/datasets/timm/nih-chest-xray-14).
+9. Irvin J et al. (2019). [CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison](https://cdn.aaai.org/ojs/3834/3834-13-6892-1-10-20190701.pdf). AAAI.

@@ -1,0 +1,14 @@
+{
+  "source_rows": 2560,
+  "patients": 162,
+  "classification": 162,
+  "pairs": 30,
+  "boxed": 15,
+  "views": {
+    "PA": 109,
+    "AP": 53
+  },
+  "excluded_from_classification": 2398,
+  "sha256": "3858703cdbd0a4bb781818046b144388c18cce39827a36cd46b6c6f7f906f89d",
+  "seed": 412
+}
