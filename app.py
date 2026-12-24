@@ -45,9 +45,26 @@ def memory_check(stage):
  except OSError:
   pass
 memory_check('rerun')
+def release_buffers():
+ # The renderer creates cyclic references. Free unused arenas on Linux
+ # without clearing the shared model or other sessions' active results.
+ import gc, sys
+ gc.collect()
+ if sys.platform == 'linux':
+  import ctypes
+  try:
+   trim=ctypes.CDLL(None).malloc_trim
+  except (AttributeError, OSError):
+   return
+  trim.argtypes=[ctypes.c_size_t]
+  trim.restype=ctypes.c_int
+  trim(0)
+
 def reset():
+ had_image='frame' in s
  for k in ['frame','scores','bundle','target','source','dt','date','ident']:s.pop(k,None)
  s.rev=s.get('rev',0)+1
+ if had_image:release_buffers()
 def install(f,name):
  reset();s.frame=f;s.source=name;s.ident=uuid.uuid4().hex[:10]
 def demo():
@@ -79,6 +96,7 @@ def generate(target,steps):
   maps={m:r[0] for m,r in results.items()}
   meta=dict(id=s.ident,date=s.date,model=ID,sha256=SHA,geometry=s.frame.transform(),inference=s.dt,steps=steps,target=target,times={m:r[1] for m,r in results.items()},delta=results[METHODS[-1]][2])
   s.bundle=(maps,meta,render((x.numpy()[0,0]+1024)/2048,maps,target))
+  release_buffers()
   memory_check('explanation')
   s.target=target
  except Exception:st.error('Explanation failed. Check the verified checkpoint or reduce integration steps.');st.stop()
@@ -179,7 +197,7 @@ if 'frame' not in s:
  if i!=1:jump('Open Workspace',1)
  st.stop()
 f=s.frame
-gray=f.gray.astype(np.float32)/f.peak
+if i in (1,3):gray=f.gray.astype(np.float32)/f.peak
 if i==1:
  st.write(f'{f.kind}  ·  {gray.shape[1]} × {gray.shape[0]} px  ·  {f.raw.dtype}  ·  {f.peak.bit_length()} stored bits/channel')
  if f.kind.startswith('MONO'):
